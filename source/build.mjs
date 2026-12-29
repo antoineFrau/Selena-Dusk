@@ -10,10 +10,10 @@ if(!dial) throw new Error('Dusk clock markup missing')
 writeFileSync(resolve(root,'desktop/desktop.html'),dial+'\n')
 const rail=html.match(/<aside id="rail"[\s\S]*?<\/aside>/)[0]
   .replace('data-do="close" title="Return to desktop (Esc)"','data-do="overview" title="Show overview (Win)"')
-  .replace('data-icon="board" data-do="keyboard" title="Search keyboard"','data-icon="pin" data-do="pin" title="Pin sidebar"')
-const styles=readFileSync(resolve(root,'overview/overview.css'),'utf8').split('#find,#cards,#keyboard')[0]
+  .replace('id="rail" hidden','id="rail"')
+const styles=readFileSync(resolve(root,'overview/overview.css'),'utf8').split('#find,#cards')[0]
 writeFileSync(resolve(root,'sidebar/sidebar.html'),rail+'\n')
-writeFileSync(resolve(root,'sidebar/sidebar.css'),styles+'body{background:transparent}\n#rail [aria-pressed=true]{color:#a1cefa;background:#27384a}\n')
+writeFileSync(resolve(root,'sidebar/sidebar.css'),styles)
 for (const name of ['setup','keys','overview','desktop','sidebar']) {
   await build({
     entryPoints:[resolve(root,'source',name+'.js')],

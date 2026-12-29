@@ -1,9 +1,9 @@
 <div id="sky"></div>
-<aside id="rail" aria-label="Desktop controls">
+<aside id="rail" hidden aria-label="Desktop controls">
   <button data-icon="star" data-do="close" title="Return to desktop (Esc)"></button>
   <div id="levels"></div>
+  <div id="tray" role="group" aria-label="Background apps" hidden></div>
   <div id="quick">
-    <button data-icon="board" data-do="keyboard" title="Search keyboard"></button>
     <button data-icon="sound" data-open="media-popup" title="Audio"></button>
     <button data-icon="wifi" data-open="network-popup" title="Network"></button>
     <button data-icon="blue" data-open="bluetooth-popup" title="Bluetooth"></button>
@@ -14,7 +14,7 @@
   <div id="find">
     <button data-do="search" data-icon="search" title="Find apps and windows"></button>
     <input id="query" placeholder="Search, calculate or run" type="text" aria-label="Search installed apps and windows, or calculate" autocomplete="off" spellcheck="false" maxlength="160"/>
-    <button data-icon="photo" data-do="background" title="Switch overview background"></button>
+    <button data-icon="tray" data-open="system-tray" title="Background apps (system tray)"></button>
     <button data-icon="music" data-open="media-popup" title="Media and volume"></button>
     <section id="matches" aria-label="Search results" hidden></section>
   </div>
@@ -36,12 +36,5 @@
     </svg>
     <span id="day"></span><span id="month"></span>
   </button>
-  <section id="keyboard" aria-label="On-screen keyboard for search and workspace navigation" hidden>
-    <div class="tools">
-      <button data-icon="pin" data-do="pin" title="Keep keyboard visible next time"></button>
-      <button data-icon="board" data-do="keyboard" title="Hide keyboard"></button>
-    </div>
-    <div id="keys"></div>
-  </section>
   <div id="notice" role="status" hidden></div>
 </main>

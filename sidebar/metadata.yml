@@ -1,7 +1,7 @@
 id: "@dusk/sidebar"
 metadata:
   displayName: Dusk Sidebar
-  description: Show workspaces at the left edge. Click the pin to keep the bar visible.
+  description: Hold the Windows key to show workspace controls.
 icon: TbLayoutSidebar
 preset: Overlay
 instances: ReplicaByMonitor

@@ -1,9 +1,10 @@
+import {winHeld} from './win.js'
 import {strict as assert} from 'node:assert'
 import {readFileSync as read} from 'node:fs'
 import {parse} from 'yaml'
 import {calculate} from './math.js'
 import {navigate} from './navigation.js'
-import {nearSidebar,sidebarRect,fitsSidebar} from './edge.js'
+import {sidebarRect,fitsSidebar} from './edge.js'
 const file=path=>read(new URL('../'+path,import.meta.url),'utf8')
 for(const [input,output] of [['1 + 2 * 3','7'],['(7-2)*3','15'],['1/0',null],['12.5 × 4','50'],['2 + (3',null],['0.1+0.2','0.3'],['5%2','1'],['-4*-3','12'],['2+3.4.5',null],['window.alert(1)',null],['2'.repeat(162)+'+1',null]])assert.equal(calculate(input),output,input)
 const rect=sidebarRect({left:-1920,top:100,bottom:1180})
@@ -12,17 +13,24 @@ const frame={x:-1920,y:100,width:57,height:1080}
 assert.ok(fitsSidebar(rect,frame))
 assert.ok(!fitsSidebar(rect,{...frame,width:1440}))
 assert.ok(!fitsSidebar(rect,{...frame,x:0}))
-assert.ok(nearSidebar(rect,[-1920,100],false))
-assert.ok(!nearSidebar(rect,[-1921,100],false))
-assert.ok(!nearSidebar(rect,[-1920,1180],false))
-assert.ok(!nearSidebar(rect,[-1890,500],false))
-assert.ok(nearSidebar(rect,[-1890,500],true))
-assert.ok(!nearSidebar(rect,[-1850,500],true))
 const opts={logLevel:'silent'}
 const sidebar=parse(file('sidebar/metadata.yml'),opts)
 assert.equal(sidebar.instances,'ReplicaByMonitor')
 assert.equal(sidebar.preset,'Overlay')
-assert.match(file('sidebar/sidebar.html'),/data-do="pin"/)
+assert.doesNotMatch(file('sidebar/sidebar.html'),/data-do="pin"|id="rail" hidden/)
+for(const widget of ['overview','sidebar']){
+  const html=file(widget+'/'+widget+'.html')
+  assert.match(html,/id="tray" role="group"/)
+  assert.doesNotMatch(html.split('</aside>')[0],/data-open="system-tray"/)
+  assert.doesNotMatch(html,/id="keyboard"|data-do="keyboard"|data-do="pin"/)
+}
+assert.doesNotMatch(file('sidebar/sidebar.css'),/#cards/)
+assert.match(file('overview/overview.html'),/id="find"[^]*?data-open="system-tray"/)
+assert.match(file('overview/overview.html'),/id="rail" hidden/)
+assert.match(file('overview/overview.css'),/body\{[^}]*background:transparent/)
+for(const keys of [[],['LWin'],['RWin'],['LWin','RWin'],[]]){
+  assert.equal(await winHeld(async key=>keys.includes(key)),keys.length>0)
+}
 assert.match(file('sidebar/sidebar.css'),/#levels button.current/)
 const meta=parse(file('keys/metadata.yml'),opts)
 for(let i=5;i<10;i++){

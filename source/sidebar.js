@@ -1,44 +1,16 @@
+import {watchTray} from './tray.js'
+import {watchWin} from './win.js'
 import {Widget,IconPackManager,SeelenCommand as C,SeelenEvent as E,invoke,subscribe} from '@seelen-ui/lib'
 import {focusedRow,renderRail} from './rail.js'
-import {sidebarRect,nearSidebar,fitsSidebar} from './edge.js'
+import {sidebarRect,fitsSidebar} from './edge.js'
 
 const widget=Widget.self
 await widget.init({normalizeDevicePixelRatio:true,useThemes:false,hideOnFocusLoss:false,closeOnHide:false})
 const monitor=widget.decoded.monitorId
-const pin=document.querySelector('[data-do=pin]')
-const preference='dusk-sidebar-pinned'
-let pinned=localStorage.getItem(preference)==='1'
-let bounds,hideTimer,revision=0
-function follow(point){
-  if(bounds && (pinned || nearSidebar(bounds,point,widget.visible))){
-    clearTimeout(hideTimer)
-    hideTimer=null
-    if(!widget.visible)widget.show()
-  }else if(widget.visible && !hideTimer){
-    hideTimer=setTimeout(()=>{hideTimer=null;widget.hide()},350)
-  }
-}
-function updatePin(){
-  pin.setAttribute('aria-pressed',String(pinned))
-  pin.title=pinned?'Auto-hide sidebar':'Keep sidebar visible'
-  pin.setAttribute('aria-label',pin.title)
-}
-pin.onclick=()=>{
-  pinned=!pinned
-  localStorage.setItem(preference,pinned?'1':'0')
-  updatePin()
-}
-window.addEventListener('storage',async event=>{
-  if(event.key!==preference)return
-  pinned=event.newValue==='1'
-  updatePin()
-  follow(await invoke(C.GetMousePosition))
-})
+let bounds,revision=0,winDown=false
 async function place(displays){
   const generation=++revision
   bounds=null
-  clearTimeout(hideTimer)
-  hideTimer=null
   if(widget.visible)await widget.hide()
   const screen=displays.find(d=>d.id===monitor)
   if(!screen || generation!==revision)return
@@ -51,8 +23,8 @@ async function place(displays){
     return
   }
   bounds=target
+  if(winDown)await widget.show()
   console.info('Dusk sidebar verified '+JSON.stringify(frame))
-  follow(await invoke(C.GetMousePosition))
 }
 widget.onFrameChange(frame=>{
   if(bounds && !fitsSidebar(bounds,frame)){
@@ -80,12 +52,16 @@ function draw(){
   renderRail(row,d.active_workspace,windows,icons,go,panel)
   tick()
 }
-updatePin()
 draw()
 setInterval(tick,1000)
 await subscribe(E.VirtualDesktopsChanged,({payload})=>{desks=payload;draw()})
 await subscribe(E.UserAppWindowsChanged,({payload})=>{windows=payload;draw()})
 await subscribe(E.SystemMonitorsChanged,({payload})=>place(payload))
 await widget.ready({show:false})
-await subscribe(E.GlobalMouseMove,({payload})=>follow(payload))
+watchTray().catch(e=>console.warn('Dusk tray unavailable',String(e)))
 await place(await invoke(C.SystemGetMonitors))
+watchWin(key=>invoke(C.GetKeyState,{key}),held=>{
+  winDown=held
+  const show=held && !!bounds
+  if(show!==widget.visible)(show?widget.show():widget.hide()).catch(console.error)
+})

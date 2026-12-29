@@ -1,8 +1,9 @@
+import {watchTray} from './tray.js'
 import {el,button,img,focusedRow,iconFor,renderRail} from './rail.js'
 const appIcon=app=>iconFor(icons,app)
 import {updateClock} from './clock.js'
 import {Widget,IconPackManager,SeelenCommand as C,SeelenEvent as E,invoke,subscribe} from '@seelen-ui/lib'
-import {core} from '@seelen-ui/lib/tauri'
+import {watchWin} from './win.js'
 import {calculate} from './math.js'
 import {navigate} from './navigation.js'
 
@@ -12,8 +13,14 @@ await widget.init({normalizeDevicePixelRatio:true,hideOnFocusLoss:false,useTheme
 await widget.window.setFocusable(true).catch(e=>console.warn('Dusk keyboard focus',String(e)))
 const $=id=>document.getElementById(id)
 const query=$('query')
-$('sky').style.backgroundImage='url("'+core.convertFileSrc(widget.def.metadata.path+'\\dusk.png')+'")'
-$('sky').classList.toggle('plain',localStorage.getItem('dusk-plain')==='1')
+let stopWatching
+widget.onVisibilityChange(visible=>{
+  stopWatching?.()
+  $('rail').hidden=true
+  if(visible)stopWatching=watchWin(key=>invoke(C.GetKeyState,{key}),held=>{
+    $('rail').hidden=!held
+  })
+})
 let noticeTimer
 function notice(s){clearTimeout(noticeTimer);$('notice').hidden=false;$('notice').textContent=s;noticeTimer=setTimeout(()=>$('notice').hidden=true,2400)}
 const close=()=>widget.hide()
@@ -127,84 +134,12 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'){e.preventDefault();if(!e.repeat)query.value?run():go(cursor)}
   if(['ArrowUp','ArrowDown'].includes(e.key) && options.length){e.preventDefault();advance(e.key==='ArrowDown'?1:-1)}
 })
-const rows=[
-  ['Esc',...Array.from({length:12},(_,i)=>'F'+(i+1)),'⌫','Del'],
-  ['\x60',...'1234567890-=','⌫'],
-  ['Tab',...'qwertyuiop[]','\\'],
-  ['Caps',..."asdfghjkl;'",'↵'],
-  ['Shift',...'zxcvbnm,./','Shift'],
-  ['Ctrl','Alt','Space','←','→','Menu']
-]
-const units={Tab:1.55,'\\':1.45,'⌫':2,Caps:1.8,'↵':2.2,Shift:2.5,Ctrl:1.3,Alt:1.25,Space:8.2,Menu:1.5}
-const functions=['Workspace 1','Workspace 2','Workspace 3','Workspace 4','Workspace 5','Workspace 6','Workspace 7','Workspace 8','Workspace 9','Workspace 10','Calendar','Power menu']
-let shift=false,caps=false,ctrl=false,alt=false
-const keys=[]
-function label(key){
-  if(key.length!==1)return key
-  if(/[a-z]/.test(key))return shift!==caps?key.toUpperCase():key
-  const k='\x601234567890-=[]\\;\' ,./',v='~!@#$%^&*()_+{}|:" <>?'
-  return shift && k.includes(key)?v[k.indexOf(key)]:key
-}
-function syncKeys(){
-  for(const [b,key] of keys){
-    b.textContent=label(key)
-    b.classList.toggle('lit',!!({Shift:shift,Caps:caps,Ctrl:ctrl,Alt:alt})[key])
-  }
-}
-function keypress(key){
-  query.focus()
-  if(/^F\d+$/.test(key)){
-    const n=Number(key.slice(1));return n<=10?go(n-1):panel(n===11?'calendar-popup':'power-menu')
-  }
-  let a=query.selectionStart,b=query.selectionEnd
-  switch(key){
-    case 'Shift':shift=!shift;break
-    case 'Caps':caps=!caps;break
-    case 'Ctrl':ctrl=!ctrl;break
-    case 'Alt':alt=!alt;break
-    case 'Menu':return panel('quick-settings')
-    case 'Esc':return escape()
-    case 'Tab':advance(shift?-1:1);break
-    case '↵':return query.value?run():go(cursor)
-    case '←':case '→':{if(!query.value)return move(key==='←'?'ArrowLeft':'ArrowRight');let p=key==='←'?Math.max(0,a-1):b+1;query.setSelectionRange(p,p);break}
-    default:{
-      if(alt && /^[0-9]$/.test(key))return go((+key+9)%10)
-      if(ctrl && key==='a')query.select()
-      else if(ctrl && (key==='l'||key==='u'))setQuery('')
-      else{
-        const erase=key==='⌫'||key==='Del'
-        if(a===b && erase){if(key==='⌫')a=Math.max(0,a-1);else b++}
-        if(erase || query.value.length<160)query.setRangeText(erase?'':key==='Space'?' ':label(key),a,b,'end')
-        search()
-      }
-      ctrl=alt=shift=false
-    }
-  }
-  syncKeys()
-}
-rows.forEach((list,j)=>{
-  const row=el('div','row')
-  list.forEach((k,i)=>{
-    const label=j===0 && i>=1 && i<=12?functions[i-1]:k==='Alt'?'Alt + digit switches workspace':k==='Ctrl'?'Ctrl + A selects all. Ctrl + U clears.':k
-    const b=button(k,label,()=>keypress(k))
-    b.style.setProperty('--w',j===0?1:units[k]||1)
-    b.tabIndex=-1;b.onmousedown=e=>e.preventDefault()
-    row.append(b);keys.push([b,k])
-  })
-  $('keys').append(row)
-})
-const pin=document.querySelector('[data-do=pin]')
-function keyboardVisible(show){$('keyboard').hidden=!show;localStorage.setItem('dusk-board',show?'1':'0')}
-pin.classList.toggle('lit',localStorage.getItem('dusk-pin')==='1')
 document.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b){if(e.target.matches('main,#sky'))close();return}
   if(b.dataset.open)return panel(b.dataset.open)
   switch(b.dataset.do){
     case 'search':query.focus();if(options.length)run();break
-    case 'pin':localStorage.setItem('dusk-pin',pin.classList.toggle('lit')?'1':'0');break
-    case 'keyboard':keyboardVisible($('keyboard').hidden);query.focus();break
-    case 'background':localStorage.setItem('dusk-plain',$('sky').classList.toggle('plain')?'1':'0');break
     case 'close':close();break
   }
 })
@@ -224,8 +159,7 @@ async function show(){
     navigating=false
     apps=items.filter(a=>a.umid||/\.(lnk|exe)$/i.test(a.path))
     await widget.setPosition(monitor.rect)
-    query.value='';search();draw();shift=caps=ctrl=alt=false;syncKeys()
-    $('keyboard').hidden=!pin.classList.contains('lit')
+    query.value='';search();draw()
     await widget.show();await widget.focus();query.focus()
     clearInterval(clock);clock=setInterval(updateClock,1000)
     console.info('Dusk overview '+innerWidth+'x'+innerHeight+' with '+workspaces.length+' workspaces, '+document.querySelectorAll('img.preview').length+' previews')
@@ -242,3 +176,4 @@ await subscribe(E.UserAppWindowsPreviewsChanged,({payload})=>{if(widget.visible)
 await subscribe(E.UserAppWindowsChanged,({payload})=>{if(widget.visible){windows=payload;draw()}})
 widget.onTrigger(()=>show().catch(e=>console.error('Dusk overview: '+String(e))))
 await widget.ready({show:false})
+watchTray(close).catch(e=>console.warn('Dusk tray unavailable',String(e)))

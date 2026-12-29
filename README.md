@@ -12,7 +12,7 @@ Selena Dusk is a Windows desktop profile for [Seelen UI 2.9.0](https://github.co
 
 ## Using the desktop
 
-Move the pointer to the **left edge** of either display to reveal the sidebar. Click the **pin above the speaker** to keep it visible over apps. Click the pin again to restore auto-hide. The Win overview always shows the sidebar and replaces the pin with the on-screen keyboard button.
+Hold **Win** to show the sidebar on each display. Release it to hide the sidebar, including in the overview.
 
 The blue circle marks the current workspace. Empty workspaces appear as dots and occupied workspaces show the first app’s icon. Click a workspace to switch, the stacked clock to open the calendar, or the speaker to open audio controls.
 
@@ -44,9 +44,9 @@ The number row uses 0 for 10. Each connected display has ten columns in its exis
 ## Inside the overview
 
 - Type an app name, window title, workspace number or arithmetic such as `(15 + 3) / 2`. Use ↑ and ↓ to select a result, then Enter. Esc clears the search first, then dismisses the overview.
-- Click the picture icon to change between the original Dusk background and a plain gradient. Click the clock to open the calendar. The badges show day and month.
-- The on-screen keyboard is hidden by default. Click the keyboard button in the left rail to show it. It types in the search box. F1–F10 select workspaces, F11 opens the calendar, and F12 shows the power menu. Pin it to have it appear whenever you open the overview.
-- The preview grid uses Seelen’s latest cached images and app icons. Some apps block previews, especially when minimized. Each workspace shows up to six previews. The keyboard is local to this overview and does not inject keys into other apps.
+- The overview dims your current windows so you can still see them behind the controls. Click the clock to open the calendar. The badges show day and month.
+- Hold **Win** to see background apps directly in the sidebar. Double-click Discord to restore it or right-click an icon for its menu. Scroll over the icons if they don’t all fit. Only apps with tray icons appear here. The **⌃** beside overview search also opens the system tray.
+- The preview grid uses Seelen’s latest cached images and app icons. Some apps block previews, especially when minimized. Each workspace shows up to six previews.
 
 ## Why the keys work
 
@@ -94,7 +94,7 @@ The base is the installed [Selena Hypr theme by Luraph](https://seelen.io/resour
 | --- | --- |
 | [theme](theme) | The palette and Seelen widget styles |
 | [overview](overview) | Overlay HTML, CSS, artwork and shortcuts |
-| [source/overview.js](source/overview.js) and [navigation.js](source/navigation.js) | Workspace grid, arrow keys, launcher and optional keyboard |
+| [source/overview.js](source/overview.js) and [navigation.js](source/navigation.js) | Workspace grid, arrow keys, launcher and system tray shortcut |
 | [desktop](desktop), [wallpaper](wallpaper) and [source/clock.js](source/clock.js) | Per-monitor clock, Seelen wallpaper declaration and shared dial logic |
 | [keys/metadata.yml](keys/metadata.yml) | Power and extended number shortcuts |
 | [plugins](plugins) | Star, sound, network, Bluetooth, clock and power in the dock |
