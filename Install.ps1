@@ -62,7 +62,9 @@ New-Item -ItemType Directory -Force $wallDir | Out-Null
 Copy-Item -LiteralPath "$PSScriptRoot\overview\dusk.png" -Destination $wallDir -Force
 Copy-DuskTree "$PSScriptRoot\wallpaper" $wallDir
 Copy-DuskTree "$PSScriptRoot\overview" $og
+. "$PSScriptRoot\source\Drag.ps1"
 Copy-DuskTree "$PSScriptRoot\keys" $kw
+Set-DuskRuntime $kw
 Copy-DuskTree "$source\i18n" "$kw\Dock\i18n"
 Write-DuskText "$kw\Dock\metadata.yml" $manifest
 $shortcut=[IO.File]::ReadAllText("$PSScriptRoot\keys\metadata.yml").TrimEnd()

@@ -14,9 +14,9 @@ function Test-DuskPermissions {
     }
     Write-Output "Saved Seelen decisions in $path"
     $features=[ordered]@{
-        '@dusk/keys'=@{run='Reload dock shortcuts at startup'}
+        '@dusk/keys'=@{run='Start window dragging and reload dock shortcuts'}
         '@dusk/overview'=[ordered]@{
-            manage_app_windows='Focus an existing window from search'
+            manage_app_windows='Move dragged windows and focus search results'
             open_file='Launch an app from search'
         }
         '@seelen/weg'=[ordered]@{

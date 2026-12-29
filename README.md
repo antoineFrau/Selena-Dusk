@@ -22,6 +22,8 @@ For example, from workspace 1, press **↓**, **→**, **Enter** to switch to wo
 
 ## Shortcuts
 
+**Hold Win and drag with the left mouse button** anywhere inside a regular app window. While holding both, press a number to take the window to that workspace. For example, press **3** to switch to workspace 3, then release the mouse to drop the window. Maximized windows restore when you start moving. When you release the mouse, Seelen snaps tiled windows into the current workspace layout alongside the other apps. Floating windows keep their free position.
+
 | Keys | Action |
 | --- | --- |
 | Win+1 … 9, Win+0 | Switch the display under the pointer to a workspace from 1 to 10. |
@@ -112,4 +114,6 @@ Set-Location ..
 .\Install.ps1 -NoProvision
 ```
 
-The packaged JavaScript uses [@seelen-ui/lib 2.9.0](https://github.com/eythaann/Seelen-UI/tree/v2.9.0/libs/core) and Tauri. The [widget sources and dependency lockfile](source) and [third-party license notices](licenses) are included. The installer builds the edited dock metadata from your own copy of Seelen. There is no separate Windows startup helper or new keyboard hook.
+The packaged JavaScript uses [@seelen-ui/lib 2.9.0](https://github.com/eythaann/Seelen-UI/tree/v2.9.0/libs/core) and Tauri. The [widget sources and dependency lockfile](source) and [third-party license notices](licenses) are included. The installer builds the edited dock metadata from your own copy of Seelen.
+
+Dusk Dock Shortcuts also starts [Drag.ps1](keys/Drag.ps1) using the PowerShell 7 path saved at install time. If that path changes, rerun the installer. The [mouse hook](keys/DuskDrag.cs) runs as your user until Seelen exits or Dusk is removed. It shares the grabbed window and process IDs, a timestamp and gesture state with Dusk Overview through `data/dusk-overview/drag.json`. The overview uses its window management permission to move the window. Elevated apps and borderless windows may not respond to dragging.

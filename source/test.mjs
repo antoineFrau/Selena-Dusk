@@ -1,4 +1,5 @@
 import {winHeld} from './win.js'
+import {readDrag,draggedWindow} from './drag.js'
 import {strict as assert} from 'node:assert'
 import {readFileSync as read} from 'node:fs'
 import {parse} from 'yaml'
@@ -6,6 +7,20 @@ import {calculate} from './math.js'
 import {navigate} from './navigation.js'
 import {sidebarRect,fitsSidebar} from './edge.js'
 const file=path=>read(new URL('../'+path,import.meta.url),'utf8')
+const windowId='ab_20_1234'
+const desktops=(active,other='c')=>({monitors:{
+  main:{active_workspace:active,workspaces:[[{id:'a',windows:['ab_201_1234',windowId]},{id:'b',windows:[]}]]},
+  second:{active_workspace:other,workspaces:[[{id:'c',windows:[]},{id:'d',windows:[]}]]}
+}})
+const original=desktops('a')
+assert.deepEqual(draggedWindow(original,desktops('b'),'ab_20_'),{monitor:'main',id:windowId,workspaceId:'b'})
+for(const prefix of ['',undefined,'ab_','ab_2_'])assert.equal(draggedWindow(original,desktops('b'),prefix),undefined)
+assert.equal(draggedWindow(original,desktops('a','d'),'ab_20_'),undefined)
+assert.equal(draggedWindow(desktops('b'),original,'ab_20_'),undefined)
+const heartbeat=async()=>JSON.stringify({time:1000,prefix:'ab_20_'})
+assert.equal((await readDrag(heartbeat,1200)).prefix,'ab_20_')
+assert.equal(await readDrag(heartbeat,2000),undefined)
+assert.equal(await readDrag(async()=>'{'),undefined)
 for(const [input,output] of [['1 + 2 * 3','7'],['(7-2)*3','15'],['1/0',null],['12.5 × 4','50'],['2 + (3',null],['0.1+0.2','0.3'],['5%2','1'],['-4*-3','12'],['2+3.4.5',null],['window.alert(1)',null],['2'.repeat(162)+'+1',null]])assert.equal(calculate(input),output,input)
 const rect=sidebarRect({left:-1920,top:100,bottom:1180})
 assert.equal(rect.right,-1863)
@@ -77,4 +92,4 @@ for (const name of ['power','star','clock','sound','network','bluetooth']){
     }
   }
 }
-console.log('PASS   Grid navigation, Win shortcuts, desktop, calculator, theme and all six dock controls')
+console.log('PASS   Workspace dragging, grid navigation, Win shortcuts, desktop, calculator, theme and all six dock controls')

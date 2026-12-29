@@ -6,6 +6,7 @@ import {Widget,IconPackManager,SeelenCommand as C,SeelenEvent as E,invoke,subscr
 import {watchWin} from './win.js'
 import {calculate} from './math.js'
 import {navigate} from './navigation.js'
+import {readDrag,draggedWindow} from './drag.js'
 
 const widget=Widget.self
 await widget.init({normalizeDevicePixelRatio:true,hideOnFocusLoss:false,useThemes:false,closeOnHide:false})
@@ -143,11 +144,14 @@ document.addEventListener('click',e=>{
     case 'close':close();break
   }
 })
+const gesture=()=>readDrag(()=>invoke(C.ReadFile,{filename:'drag.json'}))
 async function show(){
   if(widget.visible)return close()
   if(opening)return
   opening=true
   try {
+    const drag=await gesture()
+    if(drag && (drag.win || Date.now()-drag.time<120))return
     const [displays,[x,y],desks,wins,shots,items,pack]=await Promise.all([
       invoke(C.SystemGetMonitors),invoke(C.GetMousePosition),invoke(C.StateGetVirtualDesktops),
       invoke(C.GetUserAppWindows),invoke(C.GetUserAppWindowsPreviews).catch(()=>({})),
@@ -166,7 +170,21 @@ async function show(){
   }finally{opening=false}
 }
 widget.onVisibilityChange(visible=>{if(!visible){clearInterval(clock);$('matches').replaceChildren();$('cards').replaceChildren();$('levels').replaceChildren();apps=[];windows=[];previews={};options=[];query.value=''}})
+let previous=await invoke(C.StateGetVirtualDesktops)
+async function follow(before,after){
+  const move=draggedWindow(before,after,(await gesture())?.prefix)
+  if(!move)return
+  const {id,workspaceId,monitor}=move
+  const current=()=>previous.monitors[monitor]?.active_workspace===workspaceId
+  if(!current())return
+  await invoke(C.MoveWindowToWorkspace,{id,workspaceId})
+  if(current())await invoke(C.WegToggleWindowState,{id,wasFocused:false})
+}
 await subscribe(E.VirtualDesktopsChanged,({payload})=>{
+  const before=previous
+  previous=payload
+  if(Object.keys(payload.monitors).some(m=>before.monitors[m]?.active_workspace!==payload.monitors[m].active_workspace))
+    follow(before,payload).catch(e=>console.warn('Dusk drag',e))
   if(!widget.visible || opening)return
   const d=payload.monitors[monitor.id]
   if(!d || d.active_workspace!==current){close();return}
