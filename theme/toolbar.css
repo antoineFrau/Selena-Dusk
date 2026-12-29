@@ -1,0 +1,6 @@
+.ft-bar{background:transparent}
+.ft-bar .ft-bar-item{margin:2px 0;padding:0 9px;border-radius:20px;background:#11171afc;box-shadow:none;color:#d9e2ef}
+.ft-bar .ft-bar-item.ft-bar-item-clickable:hover{transform:none;background:#2c3b4e;box-shadow:none}
+.ft-bar .ft-bar-item-content{font-family:var(--shypr-font);font-weight:550;gap:6px}
+.ft-bar .ft-bar-item[data-plugin-id="@seelen/tb-power-menu"]{color:#ffbeb9}
+.ft-bar .ft-bar-item[data-plugin-id="@seelen/tb-calendar-popup"]{color:#d9e9ff;font-variant-numeric:tabular-nums}

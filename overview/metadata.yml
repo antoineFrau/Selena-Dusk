@@ -1,0 +1,24 @@
+id: "@dusk/overview"
+metadata:
+  displayName: Dusk Overview
+  description: Show this monitor’s workspaces, search installed apps, calculate and open the power menu.
+icon: TbLayoutGrid
+preset: Overlay
+instances: Single
+lazy: false
+html: !include overview.html
+css: !include overview.css
+js: !include overview.js
+shortcuts:
+  - id: dusk-overview-win
+    label: Toggle overview with the Windows key
+    command: ["widget", "trigger", "@dusk/overview"]
+    defaultKeys: ["Win"]
+  - id: dusk-overview-tab
+    label: Show workspace overview
+    command: ["widget", "trigger", "@dusk/overview"]
+    defaultKeys: ["Win", "Tab"]
+  - id: dusk-overview
+    label: Dusk overview
+    command: ["widget", "trigger", "@dusk/overview"]
+    defaultKeys: ["Win", "O"]

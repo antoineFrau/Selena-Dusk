@@ -1,0 +1,16 @@
+<button id="timepiece" data-open="calendar-popup" title="Calendar">
+    <svg viewBox="0 0 240 240" id="dial" aria-hidden="true">
+      <path id="petals" fill="#17476d"></path>
+      <g id="ticks" stroke="#326087" stroke-linecap="round"></g>
+      <g fill="#6494be" text-anchor="middle" font-size="68" letter-spacing="-5" font-weight="500">
+        <text id="hr" x="118" y="115"></text>
+        <text id="min" x="118" y="181"></text>
+      </g>
+      <g transform="translate(120,120)" stroke-linecap="round">
+        <rect id="hourHand" x="-7" y="-58" width="14" height="65" rx="7" stroke="#9bc7ee" stroke-width="4" fill="none"/>
+        <path id="minuteHand" stroke="#debee7" stroke-width="11" d="M0 0V-87"/>
+        <circle r="4" fill="#284869" stroke="#f2d4eb" stroke-width="2"/>
+      </g>
+    </svg>
+    <span id="day"></span><span id="month"></span>
+  </button>

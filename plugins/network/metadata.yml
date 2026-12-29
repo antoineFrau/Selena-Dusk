@@ -1,0 +1,25 @@
+id: "@dusk/network"
+metadata:
+  displayName: Network
+icon: FaWifi
+target: "@seelen/weg"
+plugin:
+  scopes: [Network]
+  render: |-
+    const ctx=canvas.getContext("2d");
+    ctx.scale(canvas.width/256,canvas.height/256);
+    ctx.strokeStyle=ctx.fillStyle="#d6e3f2";
+    ctx.lineWidth=18;
+    ctx.lineJoin=ctx.lineCap="round";
+    ctx.beginPath();
+    if(!online)ctx.strokeStyle="#8494a9";
+    for(const r of [78,124,170]){
+      ctx.beginPath();ctx.arc(128,217,r,-2.25,-0.89);ctx.stroke();
+    }
+    ctx.beginPath();ctx.arc(128,191,15,0,Math.PI*2);ctx.fill();
+    if(!online){
+      ctx.strokeStyle="#ddbddb";ctx.beginPath();
+      ctx.moveTo(50,41);ctx.lineTo(208,206);ctx.stroke();
+    }
+  tooltip: 'return online ? (usingInterface?.type==="IEEE80211" ? "Wi-Fi connected" : "Network connected") : "Offline"'
+  onClick: 'trigger("@seelen/network-popup");'

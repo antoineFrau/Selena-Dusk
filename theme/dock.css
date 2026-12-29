@@ -1,0 +1,12 @@
+.taskbar.vertical,.taskbar.vertical[data-has-margin="true"]{
+  border-radius:20px;box-shadow:inset 0 0 0 1px #e1ebff1e;
+  background:#101519f7;border:0;animation:none;
+}
+.taskbar.vertical>.weg-items-container{border-radius:20px;animation:none}
+.vertical .weg-item{border-radius:14px;box-shadow:none;background:transparent}
+.vertical .weg-item:hover{background:#324255;transform:none}
+.vertical .weg-item.focused,.vertical .weg-item[data-focused=true]{background:#344963}
+.vertical .weg-item .weg-item-icon{filter:none}
+.vertical .weg-separator{opacity:.55}
+.vertical .weg-item-instance-counter-badge{background:#374a60;color:#dfeeff}
+.vertical .weg-item .weg-item-open-sign{background:var(--shypr-pink)}

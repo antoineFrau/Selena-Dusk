@@ -1,0 +1,11 @@
+id: "@dusk/desktop"
+metadata:
+  displayName: Dusk Desktop Clock
+  description: Shows the local time, day and month on each desktop. Click for the calendar.
+icon: IoTime
+preset: Desktop
+instances: ReplicaByMonitor
+lazy: false
+html: !include desktop.html
+css: !include desktop.css
+js: !include desktop.js

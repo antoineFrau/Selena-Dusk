@@ -1,0 +1,54 @@
+id: "@dusk/keys"
+metadata:
+  displayName: Dusk Dock Shortcuts
+  description: Restores the editable dock bindings with the installed Seelen CLI whenever Seelen starts.
+icon: TbKeyboard
+preset: Overlay
+instances: Single
+js: !include keys.js
+html: "<main></main>"
+shortcuts:
+  - id: dusk-power
+    label: Power menu
+    command: ["widget", "trigger", "@seelen/power-menu"]
+    defaultKeys: ["Win", "Shift", "P"]
+  - id: dusk-switch-5
+    label: Switch to workspace 6
+    command: ["vd", "switch-to", "5"]
+    defaultKeys: ["Win", "Digit6"]
+  - id: dusk-move-5
+    label: Move window and go to workspace 6
+    command: ["vd", "move-to", "5"]
+    defaultKeys: ["Win", "Shift", "Digit6"]
+  - id: dusk-switch-6
+    label: Switch to workspace 7
+    command: ["vd", "switch-to", "6"]
+    defaultKeys: ["Win", "Digit7"]
+  - id: dusk-move-6
+    label: Move window and go to workspace 7
+    command: ["vd", "move-to", "6"]
+    defaultKeys: ["Win", "Shift", "Digit7"]
+  - id: dusk-switch-7
+    label: Switch to workspace 8
+    command: ["vd", "switch-to", "7"]
+    defaultKeys: ["Win", "Digit8"]
+  - id: dusk-move-7
+    label: Move window and go to workspace 8
+    command: ["vd", "move-to", "7"]
+    defaultKeys: ["Win", "Shift", "Digit8"]
+  - id: dusk-switch-8
+    label: Switch to workspace 9
+    command: ["vd", "switch-to", "8"]
+    defaultKeys: ["Win", "Digit9"]
+  - id: dusk-move-8
+    label: Move window and go to workspace 9
+    command: ["vd", "move-to", "8"]
+    defaultKeys: ["Win", "Shift", "Digit9"]
+  - id: dusk-switch-9
+    label: Switch to workspace 10
+    command: ["vd", "switch-to", "9"]
+    defaultKeys: ["Win", "Digit0"]
+  - id: dusk-move-9
+    label: Move window and go to workspace 10
+    command: ["vd", "move-to", "9"]
+    defaultKeys: ["Win", "Shift", "Digit0"]

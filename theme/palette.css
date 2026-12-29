@@ -1,0 +1,16 @@
+/* Layer on top of Selena Hypr's --shypr-* variables (Luraph). */
+:root {
+  --shypr-crust:#0b0f13;--shypr-mantle:#11161a;--shypr-base:#1c2024;
+  --shypr-surface0:#25292e;--shypr-surface1:#323943;--shypr-surface2:#465360;
+  --shypr-text:#e0e6ee;--shypr-subtext:#bec7d4;--shypr-pink:#accdf4;
+  --shypr-pink2:#d5e8ff;--shypr-lavender:#c2d6ef;--shypr-hover:#bfdcff;
+  --shypr-gold:#e0c3e9;--shypr-gold2:#f7d9c2;
+  --shypr-glass:rgba(16,21,26,.95);--shypr-glass-strong:rgba(18,23,29,.985);
+  --shypr-border-color:#d6e5fa20;--shypr-border:1px solid var(--shypr-border-color);
+  --shypr-hover-overlay:#b4d2ff1f;--shypr-pressed-overlay:#b4d2ff33;
+  --shypr-active-gradient:linear-gradient(120deg,#9acffd,#e4c4ef);
+  --shypr-font:"Segoe UI Variable","Segoe UI",sans-serif;
+  --shypr-radius-panel:21px;--shypr-radius-pill:16px;--shypr-radius-item:12px;
+  --system-accent-color:#a1ccfc;--system-accent-light-color:#cfe4ff;
+  --slu-std-ui-color:#a1ccfc;--slu-std-ui-fg-color:#102337;
+}

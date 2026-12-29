@@ -1,0 +1,47 @@
+<div id="sky"></div>
+<aside id="rail" aria-label="Desktop controls">
+  <button data-icon="star" data-do="close" title="Return to desktop (Esc)"></button>
+  <div id="levels"></div>
+  <div id="quick">
+    <button data-icon="board" data-do="keyboard" title="Search keyboard"></button>
+    <button data-icon="sound" data-open="media-popup" title="Audio"></button>
+    <button data-icon="wifi" data-open="network-popup" title="Network"></button>
+    <button data-icon="blue" data-open="bluetooth-popup" title="Bluetooth"></button>
+    <button data-icon="power" data-open="power-menu" title="Power menu (Win + Shift + P)"></button>
+  </div>
+</aside>
+<main>
+  <div id="find">
+    <button data-do="search" data-icon="search" title="Find apps and windows"></button>
+    <input id="query" placeholder="Search, calculate or run" type="text" aria-label="Search installed apps and windows, or calculate" autocomplete="off" spellcheck="false" maxlength="160"/>
+    <button data-icon="photo" data-do="background" title="Switch overview background"></button>
+    <button data-icon="music" data-open="media-popup" title="Media and volume"></button>
+    <section id="matches" aria-label="Search results" hidden></section>
+  </div>
+  <section id="cards" aria-label="Workspaces"></section>
+  <div id="navigate" hidden><span id="destination" aria-live="polite"></span><span><kbd>↵</kbd> Switch</span><span><kbd>Esc</kbd> Cancel</span></div>
+  <button id="timepiece" data-open="calendar-popup" title="Calendar">
+    <svg viewBox="0 0 240 240" id="dial" aria-hidden="true">
+      <path id="petals" fill="#17476d"></path>
+      <g id="ticks" stroke="#326087" stroke-linecap="round"></g>
+      <g fill="#6494be" text-anchor="middle" font-size="68" letter-spacing="-5" font-weight="500">
+        <text id="hr" x="118" y="115"></text>
+        <text id="min" x="118" y="181"></text>
+      </g>
+      <g transform="translate(120,120)" stroke-linecap="round">
+        <rect id="hourHand" x="-7" y="-58" width="14" height="65" rx="7" stroke="#9bc7ee" stroke-width="4" fill="none"/>
+        <path id="minuteHand" stroke="#debee7" stroke-width="11" d="M0 0V-87"/>
+        <circle r="4" fill="#284869" stroke="#f2d4eb" stroke-width="2"/>
+      </g>
+    </svg>
+    <span id="day"></span><span id="month"></span>
+  </button>
+  <section id="keyboard" aria-label="On-screen keyboard for search and workspace navigation" hidden>
+    <div class="tools">
+      <button data-icon="pin" data-do="pin" title="Keep keyboard visible next time"></button>
+      <button data-icon="board" data-do="keyboard" title="Hide keyboard"></button>
+    </div>
+    <div id="keys"></div>
+  </section>
+  <div id="notice" role="status" hidden></div>
+</main>

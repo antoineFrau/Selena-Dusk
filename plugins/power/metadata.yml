@@ -1,0 +1,22 @@
+id: "@dusk/power"
+metadata:
+  displayName: Power menu
+icon: IoPower
+target: "@seelen/weg"
+plugin:
+  scopes: []
+  render: |-
+    const ctx=canvas.getContext("2d");
+    ctx.scale(canvas.width/256,canvas.height/256);
+    ctx.strokeStyle="#b9d8fa";
+    ctx.lineWidth=19;
+    ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(128,29);
+    ctx.lineTo(128,129);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(128,136,82,-0.87,Math.PI+0.87);
+    ctx.stroke();
+  tooltip: 'return "Power menu   ·   Win + Shift + P"'
+  onClick: 'trigger("@seelen/power-menu");'

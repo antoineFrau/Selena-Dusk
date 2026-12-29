@@ -1,0 +1,8 @@
+id: "@dusk/setup"
+metadata:
+  displayName: Dusk workspace setup
+  description: Add missing workspace columns to each connected monitor and switch back.
+preset: Overlay
+instances: Single
+js: !include setup.js
+html: "<main></main>"

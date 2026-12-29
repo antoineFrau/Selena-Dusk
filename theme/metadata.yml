@@ -1,0 +1,26 @@
+id: "@dusk/selena"
+metadata:
+  displayName: Selena Dusk
+  description: Slate surfaces and blue highlights for Selena Hypr by Luraph. Keep Selena Hypr enabled below this layer.
+  tags: [weg, toolbar, window-manager]
+styles:
+  "@seelen/fancy-toolbar": !include toolbar.css
+  "@seelen/weg": !include dock.css
+  "@seelen/power-menu": !include power.css
+  "@seelen/workspaces-viewer": !include workspaces.css
+  "@seelen/window-manager": !include wm.css
+  "@seelen/weg-preview": !include palette.css
+  "@seelen/apps-menu": !include palette.css
+  "@seelen/task-switcher": !include palette.css
+  "@seelen/quick-settings": !include palette.css
+  "@seelen/network-popup": !include palette.css
+  "@seelen/keyboard-selector": !include palette.css
+  "@seelen/media-popup": !include palette.css
+  "@seelen/bluetooth-popup": !include palette.css
+  "@seelen/notifications": !include palette.css
+  "@seelen/user-menu": !include palette.css
+  "@seelen/system-tray": !include palette.css
+  "@seelen/calendar-popup": !include palette.css
+  "@seelen/tooltip": !include palette.css
+  "@seelen/context-menu": !include palette.css
+  "@seelen/flyouts": !include palette.css

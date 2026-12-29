@@ -1,0 +1,19 @@
+id: "@dusk/clock"
+metadata:
+  displayName: Stacked clock
+icon: IoTime
+target: "@seelen/weg"
+plugin:
+  scopes: [Date]
+  render: |-
+    const ctx = canvas.getContext("2d");
+    ctx.scale(canvas.width/256,canvas.height/256);
+    const hhmm = date.match(/(\d{1,2}):(\d{2})/);
+    if (!hhmm) return;
+    ctx.fillStyle="#d7e3f3";
+    ctx.textAlign="center";
+    ctx.font="600 141px Segoe UI";
+    ctx.fillText(hhmm[1].padStart(2,"0"),128,107);
+    ctx.fillText(hhmm[2],128,244);
+  tooltip: 'return date'
+  onClick: 'trigger("@seelen/calendar-popup");'

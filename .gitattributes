@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+desktop/desktop.js linguist-generated=true
+desktop/desktop.html linguist-generated=true
+keys/keys.js linguist-generated=true
+overview/overview.js linguist-generated=true
+setup/setup.js linguist-generated=true

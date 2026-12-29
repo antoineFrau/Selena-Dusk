@@ -1,0 +1,27 @@
+id: "@dusk/star"
+metadata:
+  displayName: Dusk Overview
+  description: Show workspaces and search
+icon: TbSparkle
+target: "@seelen/weg"
+plugin:
+  scopes: [Workspaces]
+  render: |-
+    const ctx = canvas.getContext("2d");
+    ctx.scale(canvas.width/256,canvas.height/256);
+    ctx.fillStyle = "#e3ebfa";
+    ctx.beginPath();
+    ctx.moveTo(128,18);
+    ctx.quadraticCurveTo(142,110,234,128);
+    ctx.quadraticCurveTo(142,146,128,238);
+    ctx.quadraticCurveTo(112,146,22,128);
+    ctx.quadraticCurveTo(112,110,128,18);
+    ctx.fill();
+  badge: |-
+    const row=workspaces.find(r=>r.some(ws=>ws.id===activeWorkspace));
+    return row ? String(row.findIndex(ws=>ws.id===activeWorkspace)+1) : null;
+  tooltip: |-
+    const row=workspaces.find(r=>r.some(ws=>ws.id===activeWorkspace));
+    const n=row ? row.findIndex(ws=>ws.id===activeWorkspace)+1 : 0;
+    return (n ? "Workspace "+n : "Overview")+"   ·   Win  /  Win + Tab";
+  onClick: 'trigger("@dusk/overview");'

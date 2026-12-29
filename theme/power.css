@@ -1,0 +1,15 @@
+body{background-color:rgba(6,10,14,.62);color:var(--shypr-text);font-family:var(--shypr-font)}
+.power-menu-monitor .power-popup{
+  background:#161b21;box-shadow:0 12px 64px #0007;border:1px solid #ffffff17;
+  border-radius:32px;padding:27px;gap:21px;
+}
+.power-menu-monitor .power-popup .power-menu-user-email{display:none}
+.power-popup .power-menu-bye-bye{font-size:20px;letter-spacing:-.02em;color:#e3ecf7}
+.power-menu-monitor .power-popup .power-menu-separator{background:#ffffff18}
+.power-menu-monitor .power-popup .power-menu-list{gap:9px;grid-template-columns:repeat(3,116px);grid-auto-rows:106px;list-style:none;padding:0}
+.power-menu-monitor .power-popup .power-menu-list .power-menu-item{border-radius:19px;background:#232931;color:#cddced;gap:7px}
+.power-menu-monitor .power-popup .power-menu-list .power-menu-item:hover{background:#364d67;transform:translateY(-2px);box-shadow:none}
+.power-menu-list .power-menu-item:focus-visible{outline:2px solid #b5d7ff}
+.power-menu-monitor .power-popup .power-menu-list li:nth-child(3) button{color:#ffb4ae;background:#402a2e}
+.power-menu-monitor .power-popup .power-menu-list li:nth-child(3) button:hover{background:#693a41}
+.power-menu-monitor .power-popup .power-menu-list li:first-child button{color:#a7d1ff}

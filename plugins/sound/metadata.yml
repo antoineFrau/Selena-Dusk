@@ -1,0 +1,29 @@
+id: "@dusk/sound"
+metadata:
+  displayName: Audio and volume
+icon: IoVolumeHighOutline
+target: "@seelen/weg"
+plugin:
+  scopes: [Media]
+  render: |-
+    const ctx=canvas.getContext("2d");
+    ctx.scale(canvas.width/256,canvas.height/256);
+    ctx.strokeStyle=ctx.fillStyle="#d6e3f2";
+    ctx.lineWidth=18;
+    ctx.lineJoin=ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(23,99);ctx.lineTo(66,99);ctx.lineTo(120,51);
+    ctx.lineTo(120,205);ctx.lineTo(66,157);ctx.lineTo(23,157);
+    ctx.closePath();ctx.stroke();
+    if(isMuted || volume===0){
+      ctx.strokeStyle="#ddbddb";
+      ctx.beginPath();
+      ctx.moveTo(166,99);ctx.lineTo(224,157);
+      ctx.moveTo(224,99);ctx.lineTo(166,157);ctx.stroke();
+    }else{
+      for(const r of (volume>=0.5?[61,103]:[61])){
+        ctx.beginPath();ctx.arc(119,128,r,-0.77,0.77);ctx.stroke();
+      }
+    }
+  tooltip: 'return (isMuted ? "Muted" : "Volume") + " · " + Math.round(volume*100) + "%"'
+  onClick: 'trigger("@seelen/media-popup");'

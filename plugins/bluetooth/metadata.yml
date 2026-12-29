@@ -1,0 +1,20 @@
+id: "@dusk/bluetooth"
+metadata:
+  displayName: Bluetooth
+icon: TbBluetooth
+target: "@seelen/weg"
+plugin:
+  scopes: [Bluetooth]
+  render: |-
+    const ctx=canvas.getContext("2d");
+    ctx.scale(canvas.width/256,canvas.height/256);
+    ctx.strokeStyle=ctx.fillStyle="#d6e3f2";
+    ctx.lineWidth=18;
+    ctx.lineJoin=ctx.lineCap="round";
+    ctx.beginPath();
+    if(devices.some(d=>d.connected))ctx.strokeStyle="#99ccff";
+    ctx.moveTo(67,66);ctx.lineTo(184,181);ctx.lineTo(128,229);
+    ctx.lineTo(128,27);ctx.lineTo(184,75);ctx.lineTo(67,190);
+    ctx.stroke();
+  tooltip: 'return "Bluetooth · " + devices.filter(d=>d.connected).length + " connected"'
+  onClick: 'trigger("@seelen/bluetooth-popup");'
