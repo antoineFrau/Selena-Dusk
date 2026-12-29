@@ -1,10 +1,52 @@
 #Requires -Version 7.0
 # Read-only verification. This checks Seelen's most recent resolved binding
 # table, not a file of desired settings. It never simulates keyboard input.
+param([switch]$PermissionsOnly)
 $ErrorActionPreference='Stop'
+$dir="$env:APPDATA\com.seelen.seelen-ui"
+
+function Test-DuskPermissions {
+    $path=Join-Path $dir 'permissions.json'
+    $saved=@{}
+    if(Test-Path -LiteralPath $path){
+        $saved=Get-Content -LiteralPath $path -Raw | ConvertFrom-Json -AsHashtable
+        if($saved -isnot [System.Collections.IDictionary]){throw "Invalid permission data in $path"}
+    }
+    Write-Output "Saved Seelen decisions in $path"
+    $features=[ordered]@{
+        '@dusk/keys'=@{run='Reload dock shortcuts at startup'}
+        '@dusk/overview'=[ordered]@{
+            manage_app_windows='Focus an existing window from search'
+            open_file='Launch an app from search'
+        }
+        '@seelen/weg'=[ordered]@{
+            manage_app_windows='Control windows from the custom dock'
+            modify_configuration='Pin items to the dock'
+        }
+    }
+    foreach($id in $features.Keys){
+        foreach($key in $features[$id].Keys){
+            $decision=$saved[$id].$key
+            if(!$decision){$decision='undecided'}
+            Write-Output ("{0,-10} {1} {2} - {3}" -f $decision,$id,$key,$features[$id][$key])
+        }
+    }
+    foreach($id in $saved.Keys){
+        if($id -like '@dusk/*' -or $id -eq '@seelen/weg'){
+            foreach($key in $saved[$id].Keys){
+                if(!$features[$id] -or !$features[$id].Contains($key)){
+                    Write-Output ("{0,-10} {1} {2} - Additional decision" -f $saved[$id][$key],$id,$key)
+                }
+            }
+        }
+    }
+    if($saved['@dusk/keys'].run -ne 'allowed'){throw 'Dusk Dock Shortcuts cannot reload automatically.'}
+}
+
+Test-DuskPermissions
+if($PermissionsOnly){return}
 . "$PSScriptRoot\source\Focus.ps1"
 $logDir="$env:LOCALAPPDATA\com.seelen.seelen-ui\logs"
-$dir="$env:APPDATA\com.seelen.seelen-ui"
 $cache="$env:LOCALAPPDATA\Packages\Seelen.SeelenUI_p6yyn03m1894e\LocalCache\Local\com.seelen.seelen-ui"
 $app=Get-Process seelen-ui | Select-Object -First 1
 if(!$app){throw 'Seelen is not running.'}
@@ -74,6 +116,3 @@ foreach($display in $monitors){
     if($display.Value.active_workspace -notin $rows[0].id -and $rows.Count -eq 1){throw 'Cannot find the active workspace.'}
     Write-Output "PASS   Display has $($rows[0].Count) workspace columns."
 }
-$perm=Get-Content "$dir\permissions.json" -Raw | ConvertFrom-Json
-if($perm.'@dusk/keys'.run -ne 'allowed'){throw 'Dusk Dock Shortcuts cannot reload automatically.'}
-Write-Output 'PASS   Seelen has saved the permission for automatic reload.'

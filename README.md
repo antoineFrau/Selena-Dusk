@@ -58,7 +58,19 @@ Dusk Dock Shortcuts uses the installed Seelen CLI to load a local copy of the do
 
 ## Checking and restoring
 
-Run [Check.ps1](Check.ps1) with PowerShell 7 while Seelen is running. It checks 50 expected bindings against the latest service registration, plus workspace counts, pointer focus, dock controls, clock, wallpaper selection and startup permission. It does not simulate input.
+Run [Check.ps1](Check.ps1) with PowerShell 7 while Seelen is running. It checks 50 expected bindings against the latest service registration, plus workspace counts, pointer focus, dock controls, clock, wallpaper selection and saved permissions. It does not simulate input.
+
+Run `.\Check.ps1 -PermissionsOnly` to see saved decisions without triggering prompts. [Seelen 2.9.0](https://github.com/eythaann/Seelen-UI/blob/v2.9.0/src/background/widgets/permissions.rs) remembers Yes and No separately for each widget and permission. An undecided action can prompt on first use. Only the startup reload requires an allowed decision for the check to pass.
+
+| Widget | Action | Permission |
+| --- | --- | --- |
+| Dusk Dock Shortcuts | Reload dock bindings through Seelen's CLI at startup | `run` |
+| Dusk Overview | Select an existing window in search | `manage_app_windows` |
+| Dusk Overview | Select an installed app in search | `open_file` |
+| Custom dock | Focus, minimize or close a window | `manage_app_windows` |
+| Custom dock | Pin an item | `modify_configuration` |
+
+Review only the actions you use. Other actions can have separate prompts, such as force-quitting a process. The check lists additional saved decisions for Dusk and the dock. If the same widget requests the same permission twice, compare the report just after answering and after the next restart. Seelen can discard decisions when it detects a widget was removed. Review decisions in Seelen settings.
 
 [Restore.ps1](Restore.ps1) first saves the current profile locally. It restores the original Seelen settings, shortcuts, dock contents and Windows pointer settings, archives the Dusk resources and restarts Seelen. This also reverts subsequent changes to those settings. It leaves additional workspaces in place to protect any windows you have moved there. You can remove empty ones with Win+Tab.
 
