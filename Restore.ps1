@@ -16,7 +16,7 @@ $focus=Get-Content "$original\focus.json" -Raw | ConvertFrom-Json
 $old=Get-Content "$original\settings.json" -Raw | ConvertFrom-Json
 if (!$old.byWidget.'@seelen/weg'){throw 'Backup cannot be read as a Seelen profile.'}
 $dirs=@('widgets\selena-dusk-keys','widgets\selena-dusk-overview','themes\selena-dusk','plugins\selena-dusk-star','plugins\selena-dusk-clock','plugins\selena-dusk-power')
-$dirs+=@('widgets\selena-dusk-desktop','wallpapers\selena-dusk','plugins\selena-dusk-sound','plugins\selena-dusk-network','plugins\selena-dusk-bluetooth')
+$dirs+=@('widgets\selena-dusk-desktop','widgets\selena-dusk-sidebar','wallpapers\selena-dusk','plugins\selena-dusk-sound','plugins\selena-dusk-network','plugins\selena-dusk-bluetooth')
 $plans=@()
 foreach($rel in $dirs){
     $path=Join-Path $root $rel

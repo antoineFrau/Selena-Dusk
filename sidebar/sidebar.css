@@ -1,0 +1,28 @@
+:root{color-scheme:dark;font:500 clamp(13px,1.56vh,22px) "Segoe UI Variable","Segoe UI",sans-serif;--fg:#cbd2dc;--sky:#a6d2fb;--bg:#11161a;--tile:#24272a;--rail:clamp(39px,4.24vh,65px);--gap:.46vh}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#070a10;color:var(--fg);user-select:none}
+#sky{position:fixed;inset:0;background:radial-gradient(ellipse at 30% 67%,#284b6d,transparent 58%),linear-gradient(140deg,#06090d 20%,#112031 50%,#392525 70%,#06090e);background-size:cover;background-position:center}
+#sky.plain{background-image:linear-gradient(160deg,#090e17,#284765 70%,#53332b) !important}
+button,input{font:inherit;color:inherit;outline:0;border:0;background:none}
+button{display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .12s, color .12s,transform .12s}
+button:hover{background:#374351;color:#eff8ff}
+button:focus-visible,input:focus-visible{outline:2px solid #b5d5fc;outline-offset:-2px}
+button:active{transform:scale(.96)}
+button svg:not(#dial){width:1.24em;height:1.24em;flex-shrink:0}
+[hidden]{display:none!important}
+main{position:fixed;inset:0 0 0 calc(var(--rail) + 1vh)}
+#rail{position:fixed;inset:.48vh auto .48vh .48vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;width:var(--rail);background:#101519fc;border-radius:1.8vh;box-shadow:0 0 0 1px #ffffff20 inset,0 6px 26px #0005;padding:.44vh .28vh}
+#rail button{width:100%;height:3.26vh;min-height:21px;border-radius:1.8vh}
+#rail>button:first-child{color:#ebf3ff}
+#quick,#levels{width:100%;display:flex;flex-direction:column;align-items:center;gap:.24vh}
+#levels{background:#1b2025;border-radius:2vh;padding:.44vh 0}
+#levels button{width:2.55vh;height:2.55vh;min-height:16px;position:relative;font-size:.79em}
+#levels button.current{background:#a1cefa;color:#14304b}
+#levels button img{width:1.75vh;height:1.75vh}
+#levels button.current img{filter:drop-shadow(0 1px 2px #0006)}
+#levels button:empty:after{content:"";width:.44vh;aspect-ratio:1;background:#5a626a;border-radius:50%}
+#levels button.current:empty:after{background:#183752}
+#levels #tiny{font-weight:600;height:auto;margin-top:1.2vh;padding:.76vh 0;white-space:pre-line;font-size:.98em;width:100%;line-height:1.12}
+#levels button:nth-child(6){margin-top:.7vh}
+body{background:transparent}
+#rail [aria-pressed=true]{color:#a1cefa;background:#27384a}

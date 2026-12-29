@@ -11,7 +11,7 @@ $appDir = Split-Path $process.Path
 $cli = Join-Path $appDir 'slu.exe'
 if ((& $cli --version) -notmatch '2\.9\.0$') { throw 'Check compatibility before running this version of the installer. It targets Seelen UI 2.9.0.' }
 if (!(Test-Path -LiteralPath "$root\themes\$baseId.slu")) { throw 'Install Selena Hypr from Seelen first.' }
-foreach($name in 'overview','desktop','keys','setup'){
+foreach($name in 'overview','desktop','keys','setup','sidebar'){
     if (!(Test-Path -LiteralPath "$PSScriptRoot\$name\$name.js")) { throw 'The packaged widgets are missing. Run the build first.' }
 }
 . "$PSScriptRoot\source\Focus.ps1"
@@ -56,6 +56,7 @@ foreach ($target in 'toolbar','dock','wm','workspaces','power') {
 }
 foreach($id in 'clock','star','power','sound','network','bluetooth'){Copy-DuskTree "$PSScriptRoot\plugins\$id" "$root\plugins\selena-dusk-$id"}
 Copy-DuskTree "$PSScriptRoot\desktop" "$root\widgets\selena-dusk-desktop"
+Copy-DuskTree "$PSScriptRoot\sidebar" "$root\widgets\selena-dusk-sidebar"
 $wallDir="$root\wallpapers\selena-dusk"
 New-Item -ItemType Directory -Force $wallDir | Out-Null
 Copy-Item -LiteralPath "$PSScriptRoot\overview\dusk.png" -Destination $wallDir -Force
@@ -85,7 +86,7 @@ $config=Get-Content $settings -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtabl
 $config.activeThemes=@($config.activeThemes | Where-Object {$_ -ne '@dusk/selena' -and $_ -ne $baseId}) + @($baseId,'@dusk/selena')
 $widgets=$config.byWidget
 $widgets.Remove('@dusk/setup')
-foreach($id in '@dusk/keys','@dusk/overview','@dusk/desktop'){
+foreach($id in '@dusk/keys','@dusk/overview','@dusk/desktop','@dusk/sidebar'){
     if (!$widgets.Contains($id)){$widgets[$id]=@{}}
     $widgets[$id]['enabled']=$true
 }
@@ -105,7 +106,9 @@ $dock=$widgets['@seelen/weg']
 $dock.enabled=$true
 $dock.position='Left'
 $dock.mode='FullWidth'
-$dock.hideMode='Never'
+# Keep global launcher bindings but never create an invisible taskbar webview.
+. "$PSScriptRoot\source\Sidebar.ps1"
+Set-DuskSidebar $config
 $dock.size=32
 $dock.spaceBetweenItems=4
 $dock.margin=5

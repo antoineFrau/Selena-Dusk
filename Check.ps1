@@ -90,9 +90,18 @@ if ($tail -match 'HotKeyAlreadyRegistered|Failed to parse shortcut'){throw 'Seel
 Write-Output "PASS   50 expected bindings. No duplicates in the latest table of $($resolved.Count) shortcuts."
 $cfg=Get-Content "$dir\settings.json" -Raw | ConvertFrom-Json
 if($cfg.activeThemes[-1] -ne '@dusk/selena' -or $cfg.byWidget.'@seelen/weg'.position -ne 'Left'){throw 'Dusk is not the active left-dock profile.'}
+if(!$cfg.byWidget.'@dusk/sidebar'.enabled -or $cfg.byWidget.'@seelen/weg'.hideMode -ne 'Always' -or
+   !(Test-Path "$dir\widgets\selena-dusk-sidebar\sidebar.js")){
+    throw 'The Dusk workspace sidebar is not configured.'
+}
+foreach($display in $cfg.monitorsV3.PSObject.Properties){
+    if($display.Value.byWidget.'@seelen/weg'.enabled -ne $false){
+        throw 'A display still has a native dock window. Reapply the profile for newly added displays.'
+    }
+}
 $items=Select-String -Path "$dir\data\seelen-weg\state.yml" -Pattern '^  displayName:'
 if($items.Count -lt 2 -or $items[1].Line -notmatch 'displayName: Zen$'){throw 'Dock slot two is no longer Zen.'}
-Write-Output 'PASS   Left dock, Selena Dusk theme and Zen in slot two.'
+Write-Output 'PASS   Workspace sidebar, native dock windows disabled and Zen in slot two.'
 $dockState=[IO.File]::ReadAllText("$dir\data\seelen-weg\state.yml")
 foreach($id in 'star','sound','network','bluetooth','power','clock'){
     if([regex]::Matches($dockState,"@dusk/$id\b").Count -ne 1){throw "Missing or duplicate $id in the dock."}

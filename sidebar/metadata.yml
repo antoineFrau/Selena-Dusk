@@ -1,0 +1,11 @@
+id: "@dusk/sidebar"
+metadata:
+  displayName: Dusk Sidebar
+  description: Show workspaces at the left edge. Click the pin to keep the bar visible.
+icon: TbLayoutSidebar
+preset: Overlay
+instances: ReplicaByMonitor
+lazy: false
+html: !include sidebar.html
+css: !include sidebar.css
+js: !include sidebar.js

@@ -1,6 +1,6 @@
 # Selena Dusk
 
-Selena Dusk is a Windows desktop profile for [Seelen UI 2.9.0](https://github.com/eythaann/Seelen-UI/tree/v2.9.0) that extends [Selena Hypr](https://seelen.io/resources/MVgV2A34T5K45ui7rd0Iag/selenahypr). It adds a ten-workspace overview, keyboard navigation, app search and a volume control on the left dock. Each monitor has its own clock and workspace indicator.
+Selena Dusk is a Windows desktop profile for [Seelen UI 2.9.0](https://github.com/eythaann/Seelen-UI/tree/v2.9.0) that extends [Selena Hypr](https://seelen.io/resources/MVgV2A34T5K45ui7rd0Iag/selenahypr). It adds a ten-workspace overview, keyboard navigation, app search and an auto-hiding workspace sidebar. Each monitor has its own clock and workspace indicator.
 
 ## Install
 
@@ -12,7 +12,9 @@ Selena Dusk is a Windows desktop profile for [Seelen UI 2.9.0](https://github.co
 
 ## Using the desktop
 
-The badge on the star shows the current workspace for that display. Hover over the speaker to see the volume or click it to choose an audio device. The sidebar also contains network, Bluetooth, calendar and power controls.
+Move the pointer to the **left edge** of either display to reveal the sidebar. Click the **pin above the speaker** to keep it visible over apps. Click the pin again to restore auto-hide. The Win overview always shows the sidebar and replaces the pin with the on-screen keyboard button.
+
+The blue circle marks the current workspace. Empty workspaces appear as dots and occupied workspaces show the first app’s icon. Click a workspace to switch, the stacked clock to open the calendar, or the speaker to open audio controls.
 
 **Tap Win or press Win+Tab** to open the overview on the display under your pointer. The two rows of five workspaces and the search bar appear together over your apps. The highlighted workspace starts where you are. Use the arrow keys, then press **Enter** to switch. **Esc** cancels. Tap Win again to toggle the overview off.
 
@@ -29,7 +31,7 @@ For example, from workspace 1, press **↓**, **→**, **Enter** to switch to wo
 | Win+W | Use the second dock app. If it already has focus, Seelen minimizes it. |
 | Win+E, Win+T, Win+C, Win+Z | Use dock positions 1, 3, 4 and 5. |
 | Win+Shift+P | Show Seelen’s power menu on the primary display. Esc cancels it. |
-| Win, Win+Tab, Win+O | Toggle Dusk Overview. The star on the left dock opens it too. |
+| Win, Win+Tab, Win+O | Toggle Dusk Overview. The star on the sidebar opens it too. |
 | ← ↑ ↓ → | Move the highlight in the grid when search is empty. Home and End select the first and last tiles. |
 | Enter | Open the highlighted workspace or search result. |
 | Esc | Clear a search or dismiss the overview. |
@@ -48,11 +50,11 @@ The number row uses 0 for 10. Each connected display has ten columns in its exis
 
 ## Why the keys work
 
-Seelen’s app menu and workspace viewer reserve Win and Win+Tab. This profile disables those two built-in views so Dusk can use both keys. The dock still has a separate Start button for the Windows menu. Dusk supports switching and searching. The built-in viewer’s drag, rename and workspace editing tools are unavailable while that viewer is disabled.
+Seelen’s app menu and workspace viewer reserve Win and Win+Tab. This profile disables those two built-in views so Dusk can use both keys. Use Ctrl+Esc for the Windows Start menu. Dusk supports switching and searching. The built-in viewer’s drag, rename and workspace editing tools are unavailable while that viewer is disabled.
 
 Seelen UI 2.9.0 gives the [stock dock](https://github.com/eythaann/Seelen-UI/blob/v2.9.0/src/static/widgets/weg/metadata.yml) read-only number shortcuts. The [shortcut resolver](https://github.com/eythaann/Seelen-UI/blob/v2.9.0/libs/core/src/state/settings/shortcuts.rs) ignores saved widget overrides on read-only declarations and processes widget shortcuts first. The service logged duplicate registrations. There was a second issue with only five workspaces per display.
 
-Dusk Dock Shortcuts uses the installed Seelen CLI to load a local copy of the dock declaration. This copy clears the ten default chords and makes those actions editable. The internal dock implementation, original installed files, Windows taskbar policy and keyboard service stay intact. The dock continues to use the saved letter bindings. Moving Zen from slot 2 changes what Win+W launches.
+Dusk Dock Shortcuts uses the installed Seelen CLI to load a local copy of the dock declaration. This copy clears the ten default chords and makes those actions editable. The internal dock implementation, original installed files, Windows taskbar policy and keyboard service stay intact. The profile keeps the launcher enabled globally and turns off its window on each configured display. This preserves the saved letter bindings without a transparent dock covering apps. If you connect a new display, disable the dock for that display in Seelen settings. Moving Zen from slot 2 changes what Win+W launches.
 
 **After startup** allow a few seconds for the widget to load. The service may log a conflict before the corrected table arrives. If necessary use Win+Shift+F12. The shortcut widget needs Seelen’s saved permission to run the CLI automatically. Its source is in [keys.js](source/keys.js). The native dock and the overview can ask separately when you first use an action such as opening a shortcut or focusing a window.
 
